@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Agregar Inventario - SENA APP{% endblock %}
+
+{% block content %}
+<style>
+    /* ... (Mismos estilos CSS que ya tenías) ... */
+    .form-container {
+        padding: 50px;
+        background: #e9ecef;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .form-container h2 {
+        text-align: center;
+        font-weight: 500;
+        color: #5a5a5a;
+        margin-bottom: 30px;
+    }
+
+    .input-group-custom {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .input-group-custom .form-control {
+        border-radius: 8px;
+        border: none;
+        box-shadow: none;
+        padding: 15px 15px 15px 50px;
+        height: auto;
+        background-color: #ffffff;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .input-group-custom .form-control:focus {
+        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    }
+    
+    .input-group-custom .input-group-text {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background-color: transparent;
+        color: #6c757d;
+        font-size: 1.2rem;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .btn-create-account {
+        width: 100%;
+        border-radius: 50px;
+        padding: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 20px;
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .btn-create-account:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        opacity: 0.9;
+    }
+
+    .small-text-links {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .small-text-links a {
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .small-text-links a:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="form-container">
+            <h2>Agregar Elemento al Inventario</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-box"></i></span>
+                            <input type="text" name="nombre_elemento" class="form-control" placeholder="Nombre del Elemento" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-barcode"></i></span>
+                            <input type="text" name="codigo_inventario" class="form-control" placeholder="Código de Inventario" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
+                            <input type="text" name="categoria" class="form-control" placeholder="Categoría" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-sort-numeric-up"></i></span>
+                            <input type="number" name="cantidad" class="form-control" placeholder="Cantidad" required min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                            <input type="text" name="ubicacion" class="form-control" placeholder="Ubicación">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-warehouse"></i></span>
+                            <input type="text" name="area" class="form-control" placeholder="Área o Taller">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="input-group-custom">
+                            <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
+                            <textarea name="descripcion" class="form-control" placeholder="Descripción del Elemento" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Guardar Elemento
+                </button>
+            </form>
+            
+            <div class="small-text-links">
+                <a href="{% url 'inventarios:lista_inventarios' %}">
+                    <i class="fas fa-arrow-left"></i> Volver a la lista
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

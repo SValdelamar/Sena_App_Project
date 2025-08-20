@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - SENA APP{% endblock %}
+
+{% block content %}
+<style>
+    /* ------------------------------ */
+    /* Estilos Específicos para la Plantilla de Inicio */
+    /* ------------------------------ */
+
+    /* Sección Principal (Hero) - Fondo Animado de la imagen */
+    .hero-section-home {
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        color: white;
+        border-radius: 15px; /* Bordes redondeados como en la imagen */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden; /* Oculta el gradiente fuera de los bordes */
+        
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        background-size: 200% 200%;
+        animation: gradientAnimation 15s ease infinite;
+    }
+
+    @keyframes gradientAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    .hero-section-home h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        animation: fadeInDown 1s ease-out;
+        color: white;
+    }
+
+    .hero-section-home p {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.9);
+        animation: fadeInUp 1s ease-out 0.2s;
+    }
+
+    /* Botones de la Hero Section */
+    .hero-section-home .btn-primary {
+        background-color: white;
+        border-color: white;
+        color: #27ae60;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border-radius: 50px;
+        padding: 10px 30px;
+    }
+
+    .hero-section-home .btn-primary:hover {
+        background-color: transparent;
+        color: white;
+        border-color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .hero-section-home hr {
+        border-color: rgba(255, 255, 255, 0.6);
+        margin: 2rem auto;
+        width: 60%;
+    }
+
+    /* Contenedor de Tarjetas */
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    /* Tarjetas de Información */
+    .info-card {
+        background-color: var(--light-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .info-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .info-card .icon-lg {
+        font-size: 3.5rem;
+        color: #27ae60;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .info-card:hover .icon-lg {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .info-card .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--main-text);
+        margin-bottom: 0.5rem;
+    }
+
+    .info-card .card-text {
+        color: var(--text-muted);
+    }
+    
+    .info-card a.btn-primary {
+        margin-top: auto;
+        background-color: #27ae60;
+        border-color: #27ae60;
+    }
+
+    .info-card a.btn-primary:hover {
+        background-color: #2ecc71;
+        border-color: #2ecc71;
+    }
+
+    /* Animaciones */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<header class="hero-section-home">
+    <div class="container-fluid">
+        <h1 class="display-4 font-weight-bold">Bienvenido a SENA APP</h1>
+        <p class="lead mt-3">Plataforma de Gestión y Administración para el Servicio Nacional de Aprendizaje</p>
+        <hr class="my-4">
+        <p>Consulta y administra la información de aprendices, instructores y programas de forma eficiente y moderna.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-2 mt-5">
+            <a class="btn btn-primary btn-lg" href="{% url 'aprendices:lista_aprendices' %}">Ver Aprendices</a>
+            <a class="btn btn-primary btn-lg" href="{% url 'instructores:lista_instructores' %}">Ver Instructores</a>
+            <a class="btn btn-primary btn-lg" href="{% url 'programas:lista_programas' %}">Ver Programas</a>
+            <a class="btn btn-primary btn-lg" href="{% url 'aprendices:lista_cursos' %}">Ver Cursos</a>
+            <a class="btn btn-primary btn-lg" href="{% url 'inventarios:lista_inventarios' %}">Ver Inventarios</a>
+        </div>
+    </div>
+</header>
+
+<section class="container-fluid my-5">
+    <h2 class="text-center mb-5 page-title">Información General</h2>
+    <div class="cards-container">
+        <div class="info-card">
+            <div class="card-body">
+                <i class="fas fa-user-graduate icon-lg"></i>
+                <h5 class="card-title">Aprendices</h5>
+                <p class="card-text text-muted">Total registrados: **{{ total_aprendices }}**</p>
+                <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-primary btn-sm mt-3">Ver Lista</a>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="card-body">
+                <i class="fas fa-chalkboard-teacher icon-lg"></i>
+                <h5 class="card-title">Instructores</h5>
+                <p class="card-text text-muted">Total registrados: **{{ total_instructores }}**</p>
+                <a href="{% url 'instructores:lista_instructores' %}" class="btn btn-primary btn-sm mt-3">Ver Lista</a>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="card-body">
+                <i class="fas fa-book-open icon-lg"></i>
+                <h5 class="card-title">Programas</h5>
+                <p class="card-text text-muted">Total registrados: **{{ total_programas }}**</p>
+                <a href="{% url 'programas:lista_programas' %}" class="btn btn-primary btn-sm mt-3">Ver Lista</a>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="card-body">
+                <i class="fas fa-clipboard-list icon-lg"></i>
+                <h5 class="card-title">Cursos</h5>
+                <p class="card-text text-muted">Total registrados: **{{ total_cursos }}**</p>
+                <p class="card-text text-muted">Cursos Activos: **{{ cursos_activos }}**</p>
+                <a href="{% url 'aprendices:lista_cursos' %}" class="btn btn-primary btn-sm mt-3">Ver Lista</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
